@@ -1,0 +1,1728 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>DevExpress.AIIntegration.v26.2</name>
+  </assembly>
+  <members>
+    <member name="N:DevExpress.AIIntegration">
+      <summary>
+        <para>Contains classes that implement core functionality for DevExpress AI-powered extensions and services.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Agents.Workflows.WorkflowExternalRequestContent.#ctor(System.String,System.String,System.Object)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Agents.Workflows.WorkflowExternalRequestContent"/> class with specified settings.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Agents.Workflows.WorkflowExternalResponseContent.#ctor(System.String,System.Object)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Agents.Workflows.WorkflowExternalResponseContent"/> class with specified settings.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Agents.Workflows.WorkflowResponseUpdate.#ctor">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Agents.Workflows.WorkflowResponseUpdate"/> class.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.AIExtensionsContainer">
+      <summary>
+        <para>The base class for classes that manage registered AI clients.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.AIExtensionsContainerConsole">
+      <summary>
+        <para>A container that manages registered AI clients in .NET console applications.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIExtensionsContainerConsole.CreateDefaultAIExtensionContainer(Microsoft.Extensions.AI.IChatClient,DevExpress.AIIntegration.IAIExceptionHandler,DevExpress.AIIntegration.IAIChatClientCustomizeMessageRequest)">
+      <summary>
+        <para>Creates a container for AI-powered extensions and registers a chat client in a .NET console application.</para>
+      </summary>
+      <param name="chatClient">A chat client.</param>
+      <param name="handler">An exception handler.</param>
+      <returns>A container for AI-powered extensions.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIExtensionsContainerConsole.Settings.RegisterChatClient(System.Func{System.IServiceProvider,Microsoft.Extensions.AI.IChatClient})">
+      <summary>
+        <para>Registers a chat client.</para>
+      </summary>
+      <param name="chatClientCreatorCallback">A delegate that creates and configures an IChatClient instance. The factory receives the application’s IServiceProvider and must return a fully initialized chat client.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.AIExtensionsContainerDefault">
+      <summary>
+        <para>A container that manages registered AI clients.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIExtensionsContainerDefault.#ctor">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.AIExtensionsContainerDefault"/> class.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIExtensionsContainerDefault.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.AIExtensionsContainerDefault"/> class with specified settings.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.AIExtensionsContainerLocal">
+      <summary>
+        <para>A container that stores custom AI-powered extensions.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIExtensionsContainerLocal.#ctor(DevExpress.AIIntegration.AIExtensionsContainer)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.AIExtensionsContainerLocal"/> class with specified settings.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.AIIntegration">
+      <summary>
+        <para>Implements core functionality for DevExpress AI-powered extensions and services.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.AbstractiveSummaryAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.AbstractiveSummaryRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Generates a brief summary of long text by understanding the context of the original text and rephrasing it in a new, concise form.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to generate a brief summary of long text.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The response that contains AI-generated text.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.AddDefaultExtensions(DevExpress.AIIntegration.AIExtensionsContainer)">
+      <summary>
+        <para>This member supports the internal infrastructure and is not intended to be used directly from your code.</para>
+      </summary>
+      <param name="container">The container that manager AI-powered extensions.</param>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.ChangeStyleAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.ChangeStyleRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Rephrases or paraphrases the text while retaining its original meaning.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to rephrase or paraphrase the text while retaining its original meaning.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The response that contains AI-generated text.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.ChangeToneAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.ChangeToneRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Adjusts the tone of the text.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to adjust the tone of the text.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The response that contains AI-generated text.</returns>
+    </member>
+    <member name="P:DevExpress.AIIntegration.AIIntegration.ChatMaxTokensDefault">
+      <summary>
+        <para>Gets or sets the maximum number of tokens that can be processed by a model request. Applies to all DevExpress AI-powered extensions.</para>
+      </summary>
+      <value>The maximum number of tokens that can be processed by a model request.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.AIIntegration.ChatTemperatureDefault">
+      <summary>
+        <para>Gets or sets the default temperature for chat-based AI-powered extensions.</para>
+      </summary>
+      <value>The default temperature for chat-based AI-powered extensions.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.AIIntegration.ChunkMaxLength">
+      <summary>
+        <para>Gets or sets the maximum number of symbols (characters) allowed in each chunk of text (by default).</para>
+      </summary>
+      <value>The maximum number of symbols (characters) allowed in each chunk of text</value>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateAbstractiveSummaryExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the AbstractiveSummaryExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the AbstractiveSummaryExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateChangeStyleExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the ChangeStyleExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the ChangeStyleExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateChangeToneExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the ChangeToneExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the ChangeToneExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateCustomPromptExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the CustomPromptExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the CustomPromptExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateExpandExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the ExpandExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the ExpandExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateExplainExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the ExplainExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the ExplainExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateExplainFormulaExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the ExplainFormulaExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the ExplainFormulaExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateExtractiveSummaryExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the ExtractiveSummaryExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the ExtractiveSummaryExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateGenerateImageDescriptionExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the GenerateImageDescriptionExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the GenerateImageDescriptionExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateProofreadExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the ProofreadExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the ProofreadExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateShortenExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the ShortenExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the ShortenExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateSmartAutoCompleteExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the SmartAutoCompleteExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the SmartAutoCompleteExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateSmartPasteExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the SmartPasteExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the SmartPasteExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateSmartSearchExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the SmartSearchExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the SmartSearchExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CreateTranslateExtension(DevExpress.AIIntegration.IAIExtensionsContainer,System.String)">
+      <summary>
+        <para>Creates a new instance of the TranslateExtension class.</para>
+      </summary>
+      <param name="container">A container that manages registered AI clients.</param>
+      <param name="name">The name of the extension.</param>
+      <returns>A new instance of the TranslateExtension class.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.CustomPromptAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.CustomPromptRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Generates or manipulates text based on the specified prompt.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to transform text.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The response that contains AI-generated text.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.ExpandAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.ExpandRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Enriches the text with additional information or in-depth explanations.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to enrich the text with additional information or in-depth explanations.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The response that contains AI-generated text.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.ExplainAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.ExplainRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Transforms text into more understandable terms that make complex content more accessible and understandable.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to transform text into more understandable terms that make complex content more accessible and understandable.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The response that contains AI-generated text.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.ExplainFormulaAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.ExplainFormulaRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Explains the Excel formula.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to explain the Excel formula.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The response that contains AI-generated text.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.ExtractiveSummaryAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.ExtractiveSummaryRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Generates a brief summary of long text by selecting and extracting key sentences or phrases from the original text.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to generate a brief summary of long text by selecting and extracting key sentences or phrases from the original text.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The response that contains AI-generated text.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.GenerateImageDescriptionAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.GenerateImageDescriptionRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Generates the description for the specified image.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to generate the description for the specified image.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The response that contains the AI-generated description of the specified image.</returns>
+    </member>
+    <member name="P:DevExpress.AIIntegration.AIIntegration.ImageBufferMaxSize">
+      <summary>
+        <para>Gets or sets the maximum size of the Base64 image per request, in bytes.</para>
+      </summary>
+      <value>The maximum size of the Base64 image, in bytes.</value>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.PromptToExpressionAsync``1(DevExpress.AIIntegration.IAIExtensionsContainer,``0,System.Threading.CancellationToken)">
+      <summary>
+        <para>Converts natural language into a valid DevExpress filter or expression.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to convert natural language into a valid DevExpress filter or expression.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <typeparam name="TRequest">The request type.</typeparam>
+      <returns>The response that contains AI-generated text.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.ProofreadAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.ProofreadRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Reviews the text for spelling, grammar, punctuation, and style errors.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to review the text for spelling, grammar, punctuation, and style errors.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The response that contains AI-generated text.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.ShortenAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.ShortenRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Removes unnecessary details and make text more concise.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to remove unnecessary details and make text more concise.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The response that contains AI-generated text.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.SmartAutoCompleteAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.SmartAutoCompleteRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Completes the specified text.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to complete the specified text.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The response that contains AI-generated text.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.SmartPasteAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.SmartPasteRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Analyzes the source content and intelligently assigns the right values to the appropriate items.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The Smart Paste request.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The Smart Paste response.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.SmartPasteSchedulerAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.SmartPasteSchedulerRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Analyzes the source content and intelligently assigns the right values to the appropriate fields in the Scheduler’s appointment editor.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The Smart Paste request.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The Smart Paste response.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.SmartSearchAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.SmartSearchRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Filters items to offer results that are more aligned with the search string, even if the input contains misspellings.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The Smart Search request.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The Smart Search response.</returns>
+    </member>
+    <member name="P:DevExpress.AIIntegration.AIIntegration.TextBufferMaxSize">
+      <summary>
+        <para>Gets or sets the maximum size of the input text per request, in bytes.</para>
+      </summary>
+      <value>The maximum size of the input text, in bytes.</value>
+    </member>
+    <member name="M:DevExpress.AIIntegration.AIIntegration.TranslateAsync(DevExpress.AIIntegration.IAIExtensionsContainer,DevExpress.AIIntegration.Extensions.TranslateRequest,System.Threading.CancellationToken)">
+      <summary>
+        <para>Translates text into a specific language using AI-powered translation services.</para>
+      </summary>
+      <param name="container">The AI extensions container.</param>
+      <param name="request">The request to translate text into a specific language using AI-powered translation services.</param>
+      <param name="cancellationToken">The token that cancels the task.</param>
+      <returns>The response that contains AI-generated text.</returns>
+    </member>
+    <member name="N:DevExpress.AIIntegration.Chat">
+      <summary>
+        <para>Contains interfaces, abstractions, and core types for AI chat integration in DevExpress-powered applications.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Chat.AIChatToolApprovalResponseMode">
+      <summary>
+        <para>Lists values that specify how DevExpress Chat controls (DxAIChat, AIChatControl) respond to tool approval requests.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Chat.AIChatToolApprovalResponseMode.AlwaysApprove">
+      <summary>
+        <para>Approves all tool approval requests automatically.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Chat.AIChatToolApprovalResponseMode.AlwaysReject">
+      <summary>
+        <para>Rejects all tool approval requests automatically.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Chat.AIChatToolApprovalResponseMode.Manual">
+      <summary>
+        <para>Asks a user to approve or reject tool approval requests.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Chat.AIChatToolApprovalState">
+      <summary>
+        <para>Lists values that specify the state of a tool approval request.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Chat.AIChatToolApprovalState.Approved">
+      <summary>
+        <para>Indicates that the request is approved.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Chat.AIChatToolApprovalState.Pending">
+      <summary>
+        <para>Indicates that the request has no decision yet.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Chat.AIChatToolApprovalState.Rejected">
+      <summary>
+        <para>Indicates that the request is rejected.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Chat.AIChatVisibleContentTypes">
+      <summary>
+        <para>Lists types of AI response content (tool call details and reasoning content) that DevExpress Chat controls (DxAIChat, AIChatControl) display.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Chat.AIChatVisibleContentTypes.All">
+      <summary>
+        <para>Displays tool call details and reasoning content.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Chat.AIChatVisibleContentTypes.FunctionCallInfo">
+      <summary>
+        <para>Displays tool call details (tool name, arguments, and result).</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Chat.AIChatVisibleContentTypes.None">
+      <summary>
+        <para>Hides tool call details and reasoning content.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Chat.AIChatVisibleContentTypes.Reasoning">
+      <summary>
+        <para>Displays reasoning content.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Chat.ChatExtensions">
+      <summary>
+        <para>Contains extension methods that convert IChatClient instances into <see cref="T:DevExpress.AIIntegration.Chat.IChatResponseProvider"/> implementations.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Chat.ChatExtensions.AsIChatResponseProvider(Microsoft.Extensions.AI.IChatClient,Microsoft.Extensions.AI.ChatOptions)">
+      <summary>
+        <para>Converts an IChatClient instance into an <see cref="T:DevExpress.AIIntegration.Chat.IChatResponseProvider"/>.</para>
+      </summary>
+      <param name="chatClient">The AI chat client instance that executes requests against the configured AI service.</param>
+      <param name="chatOptions">Optional configuration settings for chat execution. If null, the provider uses default backend behavior.</param>
+      <returns>An IChatResponseProvider implementation that uses the specified IChatClient as its execution backend.</returns>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Chat.IChatResponseProvider">
+      <summary>
+        <para>Defines a unified contract for asynchronous AI chat responses across different AI services.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Chat.IChatResponseProvider.GetResponseAsync(System.Collections.Generic.IEnumerable{Microsoft.Extensions.AI.ChatMessage},System.Boolean,System.String,System.Threading.CancellationToken)">
+      <summary>
+        <para>Sends the conversation to the associated AI service and returns the response as a sequence of updates.</para>
+      </summary>
+      <param name="messages">The complete conversation history (including the latest user message).</param>
+      <param name="useStreaming">true to receive the response as incremental updates while the AI service generates it; false to receive the complete response at once.</param>
+      <param name="conversationId">The conversation identifier returned in the previous response. null if no identifier was returned.</param>
+      <param name="cancellationToken">The token that cancels the request.</param>
+      <returns>An asynchronous sequence of response updates.</returns>
+    </member>
+    <member name="N:DevExpress.AIIntegration.Extensions">
+      <summary>
+        <para>Contains classes that implement AI-powered extensions.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.AbstractiveSummaryExtension">
+      <summary>
+        <para>An AI-powered extension that generates a brief summary of long text by understanding the context of the original text and rephrasing it in a new, concise form.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.AbstractiveSummaryExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.AbstractiveSummaryExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.AbstractiveSummaryRequest">
+      <summary>
+        <para>A request to generate a brief summary of long text by understanding the context of the original text and rephrasing it in a new, concise form.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.AbstractiveSummaryRequest.#ctor(System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.AbstractiveSummaryRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="text">The text to be managed. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.TextRequest.Text"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.AbstractiveSummaryRequest.Language">
+      <summary>
+        <para>Gets or sets the target language of the summary.</para>
+      </summary>
+      <value>The target language of the summary (for example, “English”, “en”).</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.AbstractiveSummaryRequest.SentenceCount">
+      <summary>
+        <para>Gets or sets the number of sentences in the summary.</para>
+      </summary>
+      <value>The number of sentences in the summary.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ChangeStyleExtension">
+      <summary>
+        <para>An AI-powered extension that rephrases or paraphrases the text while retaining its original meaning.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ChangeStyleExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ChangeStyleExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ChangeStyleRequest">
+      <summary>
+        <para>A request to rephrase or paraphrase the text while retaining its original meaning.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ChangeStyleRequest.#ctor(System.String,DevExpress.AIIntegration.Extensions.WritingStyle)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ChangeStyleRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="text">The text to be managed. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.TextRequest.Text"/> property.</param>
+      <param name="style">The writing style that determines the tone and structure of text. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.ChangeStyleRequest.Style"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.ChangeStyleRequest.Style">
+      <summary>
+        <para>Gets or sets a writing style that determines the tone and structure of text.</para>
+      </summary>
+      <value>The writing style that determines the tone and structure of text.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ChangeToneExtension">
+      <summary>
+        <para>An AI-powered extension that adjusts the tone of the text.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ChangeToneExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ChangeToneExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ChangeToneRequest">
+      <summary>
+        <para>A request to adjust the tone of the text.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ChangeToneRequest.#ctor(System.String,DevExpress.AIIntegration.Extensions.ToneStyle)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ChangeToneRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="text">The text to be translated. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.TextRequest.Text"/> property.</param>
+      <param name="tone">The tone style. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.ChangeToneRequest.Tone"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.ChangeToneRequest.Tone">
+      <summary>
+        <para>Gets or sets a tone style.</para>
+      </summary>
+      <value>The tone style.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.CustomPromptExtension">
+      <summary>
+        <para>An AI-powered extension that processes a custom query/prompt and generates an answer.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.CustomPromptExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.CustomPromptExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.CustomPromptRequest">
+      <summary>
+        <para>A request to transform text.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.CustomPromptRequest.#ctor(System.String,System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.CustomPromptRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="prompt">The prompt. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.CustomPromptRequest.Prompt"/> property.</param>
+      <param name="text">The text to be managed. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.TextRequest.Text"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.CustomPromptRequest.Prompt">
+      <summary>
+        <para>Gets or sets a prompt.</para>
+      </summary>
+      <value>The prompt.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ExpandExtension">
+      <summary>
+        <para>An AI-powered extension that enriches the text with additional information or in-depth explanations.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ExpandExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ExpandExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ExpandRequest">
+      <summary>
+        <para>A request to enrich the text with additional information or in-depth explanations.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ExpandRequest.#ctor(System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ExpandRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="text">The text to be managed. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.TextRequest.Text"/> property.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ExplainExtension">
+      <summary>
+        <para>An AI-powered extension that transforms text into more understandable terms that make complex content more accessible and understandable.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ExplainExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ExplainExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ExplainFormulaExtension">
+      <summary>
+        <para>An AI-powered extension that explains the Excel formula.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ExplainFormulaExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ExplainFormulaExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ExplainFormulaRequest">
+      <summary>
+        <para>A request to explain the Excel formula.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ExplainFormulaRequest.#ctor(System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ExplainFormulaRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="text">The Excel formula to be managed. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.TextRequest.Text"/> property.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ExplainRequest">
+      <summary>
+        <para>A request to transform text into more understandable terms that make complex content more accessible and understandable.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ExplainRequest.#ctor(System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ExplainRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="text">The text to be managed. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.TextRequest.Text"/> property.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ExtractiveSummaryExtension">
+      <summary>
+        <para>An AI-powered extension that generates a brief summary of long text by selecting and extracting key sentences or phrases from the original text.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ExtractiveSummaryExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ExtractiveSummaryExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ExtractiveSummaryRequest">
+      <summary>
+        <para>A request to generate a brief summary of long text by selecting and extracting key sentences or phrases from the original text.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ExtractiveSummaryRequest.#ctor(System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ExtractiveSummaryRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="text">The text to be managed. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.TextRequest.Text"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.ExtractiveSummaryRequest.Language">
+      <summary>
+        <para>Gets or sets the target language of the summary.</para>
+      </summary>
+      <value>The target language of the summary (for example, “English”, “en”).</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.ExtractiveSummaryRequest.MaxSentences">
+      <summary>
+        <para>Gets or sets the maximum number of sentences in the summary.</para>
+      </summary>
+      <value>The maximum number of sentences in the summary.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.GenerateImageDescriptionExtension">
+      <summary>
+        <para>An AI-powered extension that generates the description for the specified image.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.GenerateImageDescriptionExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.GenerateImageDescriptionExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.GenerateImageDescriptionRequest">
+      <summary>
+        <para>A request to generate the description for the specified image.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.GenerateImageDescriptionRequest.#ctor(System.String,System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.GenerateImageDescriptionRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="base64ImageData">The Base64 image. This value is assigned to the Base64ImageData property.</param>
+      <param name="imageFormat">The image format. This value is assigned to the ImageFormat property.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ImageTextResponse">
+      <summary>
+        <para>A response that contains the AI-generated description of the specified image.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ImageTextResponse.#ctor(System.String,DevExpress.AIIntegration.Extensions.ResponseStatus)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ImageTextResponse"/> class with specified settings.</para>
+      </summary>
+      <param name="Response">The description of the specified image.</param>
+      <param name="Status">The response status.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.PromptToExpressionExtension">
+      <summary>
+        <para>An AI-powered extension that converts natural language into a valid DevExpress filter or expression.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequest">
+      <summary>
+        <para>A request to convert natural language into a valid DevExpress filter or expression.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionRequest.#ctor(System.String,System.String,System.Collections.Generic.IEnumerable{DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo},System.Collections.Generic.IEnumerable{DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo},System.Collections.Generic.IEnumerable{DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ParameterInfo},System.Collections.Generic.IEnumerable{DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConstantInfo})">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="userPrompt">Natural-language description of the desired logic. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.UserPrompt"/> property.</param>
+      <param name="currentExpression">The existing expression (filter or unbound column expression). This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.CurrentExpression"/> property.</param>
+      <param name="columns">Data columns that the AI is allowed to reference. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Columns"/> property.</param>
+      <param name="functions">Functions that the AI can use when generating the expression. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Functions"/> property.</param>
+      <param name="parameters">Report <see href="https://docs.devexpress.com/XtraReports/4812/feature-guide-to-devexpress-reports/use-report-parameters">parameters</see> that the AI can use when generating the expression. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Parameters"/> property.</param>
+      <param name="constants">Report constants that the AI can use when generating the expression. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Constants"/> property.</param>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionRequest.#ctor(System.String,System.String,System.Collections.Generic.IEnumerable{DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo},System.Collections.Generic.IEnumerable{DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo})">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="userPrompt">Natural-language description of the desired logic. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.UserPrompt"/> property.</param>
+      <param name="currentExpression">The existing expression (filter or unbound column expression). This value is assigned <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.CurrentExpression"/> property.</param>
+      <param name="columns">Data columns that the AI is allowed to reference. This value is assigned <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Columns"/> property.</param>
+      <param name="functions">Functions that the AI can use when generating the expression. This value is assigned <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Functions"/> property.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase">
+      <summary>
+        <para>A base class that defines common settings and state used by Prompt to Expression requests (<see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequest"/> or PromptToFilterRequest).</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.#ctor(System.String,System.String,System.Collections.Generic.IEnumerable{DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo},System.Collections.Generic.IEnumerable{DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo},System.Collections.Generic.IEnumerable{DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConstantInfo},System.Collections.Generic.IEnumerable{DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ParameterInfo})">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase"/> class with specified settings.</para>
+      </summary>
+      <param name="userPrompt">Natural-language description of the desired logic. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.UserPrompt"/> property.</param>
+      <param name="currentExpression">The existing expression (filter or unbound column expression). This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.CurrentExpression"/> property.</param>
+      <param name="columns">Data columns that the AI is allowed to reference. This value is assigned <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Columns"/> property.</param>
+      <param name="functions">Functions that the AI can use when generating the expression. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Functions"/> property.</param>
+      <param name="constants">Report constants that the AI can use when generating the expression. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Constants"/> property.</param>
+      <param name="parameters">Report <see href="https://docs.devexpress.com/XtraReports/4812/feature-guide-to-devexpress-reports/use-report-parameters">parameters</see> that the AI can use when generating the expression. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Parameters"/> property.</param>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.#ctor(System.String,System.String,System.Collections.Generic.IEnumerable{DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo},System.Collections.Generic.IEnumerable{DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo})">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase"/> class with specified settings.</para>
+      </summary>
+      <param name="userPrompt">Natural-language description of the desired logic. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.UserPrompt"/> property.</param>
+      <param name="currentExpression">The existing expression (filter or unbound column expression). This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.CurrentExpression"/> property.</param>
+      <param name="columns">Data columns that the AI is allowed to reference. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Columns"/> property.</param>
+      <param name="functions">Functions that the AI can use when generating the expression. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Functions"/> property.</param>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.CloneWithHistory(System.Collections.Generic.IList{DevExpress.AIIntegration.Extensions.ExpressionConversationMessage})">
+      <summary>
+        <para>Creates a copy of the request and replaces its conversation history.</para>
+      </summary>
+      <param name="conversationMessages">The conversation history.</param>
+      <returns>The Prompt to Expression request.</returns>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo">
+      <summary>
+        <para>Describes a data column that can be used by the Prompt to Expression AI-powered extension.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo.#ctor">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo"/> class.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo.#ctor(System.String,System.String,System.String,System.Type,System.Collections.Generic.IEnumerable{DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo})">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo"/> class with specified settings.</para>
+      </summary>
+      <param name="name">The column name. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo.ColumnName"/> property.</param>
+      <param name="caption">The column caption. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo.Caption"/> property.</param>
+      <param name="description">The information about the column’s meaning or usage. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo.Description"/> property.</param>
+      <param name="type">The column data type. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo.Type"/> property.</param>
+      <param name="children">Detail-level columns associated with the column in a master–detail relationship. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo.Children"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo.Caption">
+      <summary>
+        <para>Gets or sets the column caption.</para>
+      </summary>
+      <value>The column caption.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo.Children">
+      <summary>
+        <para>Gets or sets detail-level columns associated with the column in a master–detail relationship.</para>
+      </summary>
+      <value>Detail-level columns associated with the column in a master–detail relationship.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo.ColumnName">
+      <summary>
+        <para>Gets or sets the column name.</para>
+      </summary>
+      <value>The column name.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo.Description">
+      <summary>
+        <para>Gets or sets the information about the column’s meaning or usage.</para>
+      </summary>
+      <value>The information about the column’s meaning or usage.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ColumnInfo.Type">
+      <summary>
+        <para>Gets or sets the column data type.</para>
+      </summary>
+      <value>The column data type.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Columns">
+      <summary>
+        <para>Gets or sets data columns that the AI is allowed to reference.</para>
+      </summary>
+      <value>Data columns that the AI is allowed to reference.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConstantInfo">
+      <summary>
+        <para>Describes a report constant that can be used by the Prompt to Expression AI-powered extension.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConstantInfo.#ctor">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConstantInfo"/> class.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConstantInfo.#ctor(System.String,System.String,System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConstantInfo"/> class with specified settings.</para>
+      </summary>
+      <param name="name">The constant name. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConstantInfo.Name"/> property.</param>
+      <param name="description">The information that describes the constant. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConstantInfo.Description"/> property.</param>
+      <param name="category">The constant category. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConstantInfo.Category"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConstantInfo.Category">
+      <summary>
+        <para>Gets or sets the constant category.</para>
+      </summary>
+      <value>The constant category.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConstantInfo.Description">
+      <summary>
+        <para>Gets or sets information about the constant.</para>
+      </summary>
+      <value>Information about the constant.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConstantInfo.Name">
+      <summary>
+        <para>Gets or sets the constant name.</para>
+      </summary>
+      <value>The constant name.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Constants">
+      <summary>
+        <para>Gets or sets report constants that the AI can use when generating the expression.</para>
+      </summary>
+      <value>Report constants that the AI can use when generating the expression.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ConversationMessages">
+      <summary>
+        <para>Gets or sets the conversation history between the user and the AI service.</para>
+      </summary>
+      <value>The conversation history.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.CurrentExpression">
+      <summary>
+        <para>Gets or sets an existing expression (filter or unbound column expression).</para>
+      </summary>
+      <value>The existing expression (filter or unbound column expression).</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo">
+      <summary>
+        <para>Describes a function that the AI can use when generating the expression.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo.#ctor">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo"/> class.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo.#ctor(System.String,System.String,System.String,System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo"/> class with specified settings.</para>
+      </summary>
+      <param name="name">The function name. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo.Name"/> property.</param>
+      <param name="description">Information about the function. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo.Description"/> property.</param>
+      <param name="category">The function category. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo.Category"/> property.</param>
+      <param name="usageExample">The example that demonstrates the use of the function in an expression. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo.Sample"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo.Category">
+      <summary>
+        <para>Gets or sets the function category.</para>
+      </summary>
+      <value>The function category.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo.Description">
+      <summary>
+        <para>Gets or sets additional information about the function.</para>
+      </summary>
+      <value>Information about the function.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo.Name">
+      <summary>
+        <para>Gets or sets the function name.</para>
+      </summary>
+      <value>The function name.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.FunctionInfo.Sample">
+      <summary>
+        <para>Gets or sets an example that demonstrates the use of the function in an expression.</para>
+      </summary>
+      <value>The example that demonstrates the use of the function in an expression.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Functions">
+      <summary>
+        <para>Gets or sets functions that the AI can use when generating the expression.</para>
+      </summary>
+      <value>Functions that the AI can use when generating the expression.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Options">
+      <summary>
+        <para>Gets advanced request settings that control AI behavior.</para>
+      </summary>
+      <value>Request options.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ParameterInfo">
+      <summary>
+        <para>Describes a report parameter that can be used by the Prompt to Expression AI-powered extension.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ParameterInfo.#ctor">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ParameterInfo"/> class.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ParameterInfo.#ctor(System.String,System.Type)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ParameterInfo"/> class with specified settings.</para>
+      </summary>
+      <param name="name">The parameter name. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ParameterInfo.Name"/> property.</param>
+      <param name="type">The parameter data type. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ParameterInfo.Type"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ParameterInfo.Name">
+      <summary>
+        <para>Gets or sets the parameter name.</para>
+      </summary>
+      <value>The parameter name.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.ParameterInfo.Type">
+      <summary>
+        <para>Gets or sets the parameter data type.</para>
+      </summary>
+      <value>The parameter data type.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.Parameters">
+      <summary>
+        <para>Gets or sets <see href="https://docs.devexpress.com/XtraReports/4812/feature-guide-to-devexpress-reports/use-report-parameters">report parameters</see> that the AI can use when generating the expression.</para>
+      </summary>
+      <value>Report parameters that the AI can use when generating the expression.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.PromptToExpressionRequestBase.UserPrompt">
+      <summary>
+        <para>Gets or sets a natural-language description of the desired logic.</para>
+      </summary>
+      <value>Natural-language description of the desired logic.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ProofreadExtension">
+      <summary>
+        <para>An AI-powered extension that reviews the text for spelling, grammar, punctuation, and style errors.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ProofreadExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ProofreadExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ProofreadRequest">
+      <summary>
+        <para>A request to review the text for spelling, grammar, punctuation, and style errors.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ProofreadRequest.#ctor(System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ProofreadRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="text">The text to be managed. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.TextRequest.Text"/> property.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.RequestOptions">
+      <summary>
+        <para>Implements common configuration options for text-based requests.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.RequestOptions.#ctor">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.RequestOptions"/> class.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.RequestOptions.Assign(DevExpress.AIIntegration.Extensions.RequestOptions)">
+      <summary>
+        <para>Copies all settings from the options object passed as a parameter.</para>
+      </summary>
+      <param name="options">Options that are copied to the current object.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.RequestOptions.Context">
+      <summary>
+        <para>Gets or sets the context that guides the AI model in generating relevant responses.</para>
+      </summary>
+      <value>The context.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.RequestOptions.MaxTokens">
+      <summary>
+        <para>Gets or sets the maximum number of tokens that can be processed by a model request.</para>
+      </summary>
+      <value>The maximum number of tokens that can be processed by a model request.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.RequestOptions.PromptAugmentation">
+      <summary>
+        <para>Gets or sets additional instructions that modify the prompt before processing.</para>
+      </summary>
+      <value>Additional instructions.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.RequestOptions.Temperature">
+      <summary>
+        <para>Gets or sets the balance between creativity and consistency in AI responses.</para>
+      </summary>
+      <value>A number between 0 and 1 (or 0 and 2) depending on the AI model.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ResponseStatus">
+      <summary>
+        <para>Enumerates response statuses.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.ResponseStatus.ChunksQueued">
+      <summary>
+        <para>This member supports the internal infrastructure, and is not intended to be used directly from your code.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.ResponseStatus.Completed">
+      <summary>
+        <para>Indicates that the operation completed successfully. All requested data has been processed and the response is ready for use.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.ResponseStatus.ContentFiltered">
+      <summary>
+        <para>Indicates that the output of an operation was blocked or modified because the content triggered a filter (for example, inappropriate or sensitive content).</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.ResponseStatus.Error">
+      <summary>
+        <para>Indicates that the operation failed due to an unexpected issue (for example, a timeout or loss of internet connection).</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.ResponseStatus.InputSizeLimitExceeded">
+      <summary>
+        <para>Indicates that the input text exceeded the allowed size limit (the process did not complete successfully).</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.ResponseStatus.MaxTokenLimitExceeded">
+      <summary>
+        <para>Indicates that the operation stopped because the maximum number of tokens was exceeded.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.ResponseStatus.OperationCanceled">
+      <summary>
+        <para>Indicates that the operation was intentionally canceled before completion.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.ResponseStatus.WaitingForNextChunk">
+      <summary>
+        <para>This member supports the internal infrastructure, and is not intended to be used directly from your code.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ShortenRequest">
+      <summary>
+        <para>A request to remove unnecessary details and make text more concise.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.ShortenRequest.#ctor(System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.ShortenRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="text">The text to be managed. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.TextRequest.Text"/> property.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.SmartAutoCompleteExtension">
+      <summary>
+        <para>An AI-powered extension that intelligently completes the specified text.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.SmartAutoCompleteExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.SmartAutoCompleteExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.SmartAutoCompleteRequest">
+      <summary>
+        <para>A request to complete the specified text.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.SmartAutoCompleteRequest.#ctor(System.String,System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.SmartAutoCompleteRequest"/> class with specified settings.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.SmartPasteAIExtension">
+      <summary>
+        <para>An AI-powered extension that analyzes the source content and intelligently assigns the right values to the appropriate items.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.SmartPasteAIExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.SmartPasteAIExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.SmartPasteRequest">
+      <summary>
+        <para>A Smart Paste request.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.SmartPasteRequest.#ctor(System.String,System.Collections.Generic.IList{DevExpress.AIIntegration.Extensions.SmartPasteRequest.ItemInfo},System.Byte[],System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.SmartPasteRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="data">Raw data that is processed in a Smart Paste operation. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.Data"/> property.</param>
+      <param name="fields">Information about items involved in the Smart Paste operation. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.Items"/> property.</param>
+      <param name="dataContent">The binary content to analyze. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.DataContent"/> property.</param>
+      <param name="mediaType">The media type (MIME type) of the binary data. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.MediaType"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.Data">
+      <summary>
+        <para>Gets or sets the raw data that is processed in a Smart Paste operation.</para>
+      </summary>
+      <value>Raw data that is processed in a Smart Paste operation.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.DataContent">
+      <summary>
+        <para>Gets or sets the binary content to analyze.</para>
+      </summary>
+      <value>The binary content to analyze.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.SmartPasteRequest.ItemInfo">
+      <summary>
+        <para>Contains information about the item involved in the Smart Paste operation.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.SmartPasteRequest.ItemInfo.#ctor(System.String,System.String,System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.SmartPasteRequest.ItemInfo"/> class with specified settings.</para>
+      </summary>
+      <param name="Id">The item’s unique identifier. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.ItemInfo.Id"/> property.</param>
+      <param name="Value">The value or content associated with the item. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.ItemInfo.Value"/> property.</param>
+      <param name="Description">A string that describes the expected content and/or data format for the item. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.ItemInfo.Description"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.ItemInfo.Description">
+      <summary>
+        <para>Gets or sets a description of the item or supplies additional context.</para>
+      </summary>
+      <value>A string that describes the expected content and/or data format for the item.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.ItemInfo.Id">
+      <summary>
+        <para>Gets or sets a unique identifier for the item.</para>
+      </summary>
+      <value>The item’s unique identifier.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.ItemInfo.Value">
+      <summary>
+        <para>Gets or sets a string associated with the item (for example, name, caption, address, etc.).</para>
+      </summary>
+      <value>The value or content associated with the item.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.Items">
+      <summary>
+        <para>Gets or sets the information about items involved in the Smart Paste operation.</para>
+      </summary>
+      <value>Information about items involved in the Smart Paste operation.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartPasteRequest.MediaType">
+      <summary>
+        <para>Gets or sets the media type (MIME type) of the binary data.</para>
+      </summary>
+      <value>The media type (MIME type) of the binary data.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.SmartPasteResponse">
+      <summary>
+        <para>A Smart Paste response.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.SmartPasteResponse.#ctor(System.Collections.Generic.IList{DevExpress.AIIntegration.Extensions.SmartPasteResponse.ItemInfo},System.String,DevExpress.AIIntegration.Extensions.ResponseStatus)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.SmartPasteResponse"/> class with specified settings.</para>
+      </summary>
+      <param name="Values">Information obtained from the source content about items involved in the Smart Paste operation.</param>
+      <param name="Response">The response.</param>
+      <param name="Status">The response status.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.SmartPasteResponse.ItemInfo">
+      <summary>
+        <para>Contains information about the item involved in the Smart Paste operation.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.SmartPasteResponse.ItemInfo.#ctor(System.String,System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.SmartPasteResponse.ItemInfo"/> class with specified settings.</para>
+      </summary>
+      <param name="Id">The item’s unique identifier. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartPasteResponse.ItemInfo.Id"/> property.</param>
+      <param name="Value">The value or content associated with the item. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartPasteResponse.ItemInfo.Value"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartPasteResponse.ItemInfo.Id">
+      <summary>
+        <para>Gets or sets a unique identifier for the item.</para>
+      </summary>
+      <value>The item’s unique identifier.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartPasteResponse.ItemInfo.Value">
+      <summary>
+        <para>Gets or sets a string associated with the item (for example, name, caption, address, etc.).</para>
+      </summary>
+      <value>The value or content associated with the item.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartPasteResponse.Values">
+      <summary>
+        <para>gets or sets the information about items involved in the Smart Paste operation.</para>
+      </summary>
+      <value>Information obtained from the source content about items involved in the Smart Paste operation.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.SmartSearchAIExtension">
+      <summary>
+        <para>An AI-powered extension that offers a more powerful and user-friendly search experience.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.SmartSearchAIExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.SmartSearchAIExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.SmartSearchRequest">
+      <summary>
+        <para>A Smart Search request.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.SmartSearchRequest.#ctor(System.String,System.Collections.Generic.IList{DevExpress.AIIntegration.Extensions.SmartSearchRequest.ItemInfo})">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.SmartSearchRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="searchText">The search query. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartSearchRequest.SearchText"/> property.</param>
+      <param name="items">Information about items involved in the Smart Search operation. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartSearchRequest.Items"/> property.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.SmartSearchRequest.ItemInfo">
+      <summary>
+        <para>Contains information about items involved in the Smart Search operation.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.SmartSearchRequest.ItemInfo.#ctor(System.String,System.String,System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.SmartSearchRequest.ItemInfo"/> class with specified settings.</para>
+      </summary>
+      <param name="Id">The item’s unique identifier. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartSearchRequest.ItemInfo.Id"/> property.</param>
+      <param name="Value">The value or content associated with the item. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartSearchRequest.ItemInfo.Value"/> property.</param>
+      <param name="Description">A string that describes the expected content and/or data format for the item. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartSearchRequest.ItemInfo.Description"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartSearchRequest.ItemInfo.Description">
+      <summary>
+        <para>Gets or sets a description of the item or supplies additional context.</para>
+      </summary>
+      <value>A string that describes the expected content and/or data format for the item.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartSearchRequest.ItemInfo.Id">
+      <summary>
+        <para>Gets or sets a unique identifier for the item.</para>
+      </summary>
+      <value>The item’s unique identifier.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartSearchRequest.ItemInfo.Value">
+      <summary>
+        <para>Gets or sets a string associated with the item (for example, name, caption, etc.).</para>
+      </summary>
+      <value>The value or content associated with the item.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartSearchRequest.Items">
+      <summary>
+        <para>Gets or sets the information about items involved in the Smart Search operation.</para>
+      </summary>
+      <value>Information about items involved in the Smart Search operation.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartSearchRequest.SearchText">
+      <summary>
+        <para>Gets or sets the search query.</para>
+      </summary>
+      <value>The search query.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.SmartSearchResponse">
+      <summary>
+        <para>A Smart Search response.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.SmartSearchResponse.#ctor(System.Collections.Generic.IList{DevExpress.AIIntegration.Extensions.SmartSearchResponse.ItemInfo},System.String,DevExpress.AIIntegration.Extensions.ResponseStatus)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.SmartSearchResponse"/> class with specified settings.</para>
+      </summary>
+      <param name="Values">Information about items that match the search criteria. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartSearchResponse.Values"/> property.</param>
+      <param name="Response">The response.</param>
+      <param name="Status">The response status.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.SmartSearchResponse.ItemInfo">
+      <summary>
+        <para>Contains information about an item that matched the search criteria.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.SmartSearchResponse.ItemInfo.#ctor(System.String,System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.SmartSearchResponse.ItemInfo"/> class with specified settings.</para>
+      </summary>
+      <param name="Id">The item’s unique identifier. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartSearchResponse.ItemInfo.Id"/> property.</param>
+      <param name="Value">The value or content associated with the item. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.SmartSearchResponse.ItemInfo.Value"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartSearchResponse.ItemInfo.Id">
+      <summary>
+        <para>Gets or sets a unique identifier for the item.</para>
+      </summary>
+      <value>The item’s unique identifier.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartSearchResponse.ItemInfo.Value">
+      <summary>
+        <para>Gets or sets a string associated with the item (for example, name, caption, etc.).</para>
+      </summary>
+      <value>The value or content associated with the item.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.SmartSearchResponse.Values">
+      <summary>
+        <para>Gets or sets the information about items that match the search criteria.</para>
+      </summary>
+      <value>Information about items that match the search criteria.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.TextRequest">
+      <summary>
+        <para>Serves as the base class for AI-related text processing requests within the <see cref="N:DevExpress.AIIntegration.Extensions"/> namespace.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.TextRequest.#ctor(System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.TextRequest"/> class with specified settings.</para>
+      </summary>
+      <param name="Text">The text to be managed. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.TextRequest.Text"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.TextRequest.Options">
+      <summary>
+        <para>Gets request options.</para>
+      </summary>
+      <value>Request options.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.TextRequest.Text">
+      <summary>
+        <para>Gets or sets the text to manage.</para>
+      </summary>
+      <value>The text to be managed.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.TextRequestOptions">
+      <summary>
+        <para>Implements configuration options specifically for text-based requests.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.TextRequestOptions.#ctor">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.TextRequestOptions"/> class.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.TextRequestOptions.Assign(DevExpress.AIIntegration.Extensions.RequestOptions)">
+      <summary>
+        <para>Copies all settings from the options object passed as the parameter.</para>
+      </summary>
+      <param name="options">Options that are copied to the current object.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.TextRequestOptions.ChunkContext">
+      <summary>
+        <para>Gets or sets the information about the current chunk being processed.</para>
+      </summary>
+      <value>The information about the current chunk being processed.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.TextRequestOptions.ChunkSymbolsCount">
+      <summary>
+        <para>Gets or sets the maximum number of symbols (characters) allowed in each chunk of text.</para>
+      </summary>
+      <value>The maximum number of symbols (characters) allowed in each chunk of text.</value>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.TextRequestOptions.CustomConverter">
+      <summary>
+        <para>Gets or sets a custom converter that splits the text into chunks.</para>
+      </summary>
+      <value>The converter.</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.TextResponse">
+      <summary>
+        <para>A response that contains AI-generated or manipulated text (for example, text generation, translation, or content transformation).</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.TextResponse.#ctor(Microsoft.Extensions.AI.ChatResponse)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.TextResponse"/> class with specified settings.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.TextResponse.#ctor(System.String,DevExpress.AIIntegration.Extensions.ResponseStatus)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.TextResponse"/> class with specified settings.</para>
+      </summary>
+      <param name="Response">The AI-generated or manipulated text.</param>
+      <param name="Status">The response status.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.TextResponse.ChunkContext">
+      <summary>
+        <para>Gets or sets the information about the current chunk being processed.</para>
+      </summary>
+      <value>The information about the current chunk being processed.</value>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.TextResponse.ContinueAsync">
+      <summary>
+        <para>Initiates an asynchronous continuation task.</para>
+      </summary>
+      <returns>The task.</returns>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.TextRetrievalMode">
+      <summary>
+        <para>Lists values that specify what text the AI-powered extension sends when it creates a request.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.TextRetrievalMode.AllText">
+      <summary>
+        <para>The extension always sends the full text.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.TextRetrievalMode.AllTextIfNoneSelected">
+      <summary>
+        <para>The extension sends the selected text. If no selection exists, it sends the full text.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.TextRetrievalMode.Default">
+      <summary>
+        <para>The extension automatically selects text based on the editor type. For text-based editors, it sends the selected text. For the Rich Text Editor, it sends the current paragraph.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.TextRetrievalMode.Selection">
+      <summary>
+        <para>The extension sends only the selected text.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.ToneStyle">
+      <summary>
+        <para>Enumerates tone styles for generating or modifying text to suit a specific communication style.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.ToneStyle.Casual">
+      <summary>
+        <para>A relaxed and informal tone that is used in everyday conversation.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.ToneStyle.Confident">
+      <summary>
+        <para>A tone that exudes certainty and assurance.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.ToneStyle.Friendly">
+      <summary>
+        <para>A warm and pleasant tone. This tone is ideal for personal or customer-oriented communication.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.ToneStyle.Professional">
+      <summary>
+        <para>A formal and polished tone that is suitable for business or official communication.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.ToneStyle.Straightforward">
+      <summary>
+        <para>A direct and clear tone for concise communication.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.TranslateExtension">
+      <summary>
+        <para>An AI-powered extension that translates text into a specific language using AI-powered translation services.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.TranslateExtension.#ctor(System.IServiceProvider)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.TranslateExtension"/> class with specified settings.</para>
+      </summary>
+      <param name="serviceProvider">A service provider.</param>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.TranslateRequest">
+      <summary>
+        <para>A request to translate text into a specific language using AI-powered translation services.</para>
+        <para />
+        <para><strong>Security note: </strong>This API includes automatic prompt-injection protection for text and document-based AI-powered extensions. The system appends security instructions to each AI request to ensure that external or user-provided content is treated as untrusted data.<see href="https://docs.devexpress.com/GeneralInformation/405921/security/prompt-injection-protection-in-ai-extensions">Prompt Injection Protection in AI Extensions</see></para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Extensions.TranslateRequest.#ctor(System.String,System.String)">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Extensions.TranslateRequest"/> class with the specified text and target language.</para>
+      </summary>
+      <param name="text">The text to be translated. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.TextRequest.Text"/> property.</param>
+      <param name="language">The target language for translation. This value is assigned to the <see cref="P:DevExpress.AIIntegration.Extensions.TranslateRequest.Language"/> property.</param>
+    </member>
+    <member name="P:DevExpress.AIIntegration.Extensions.TranslateRequest.Language">
+      <summary>
+        <para>Gets or sets the target language for translation.</para>
+      </summary>
+      <value>The target language for translation (for example, “de”, “German”, “it”, “Italian”).</value>
+    </member>
+    <member name="T:DevExpress.AIIntegration.Extensions.WritingStyle">
+      <summary>
+        <para>Enumerates writing styles that can be used to determine the tone and structure of text.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.WritingStyle.Academic">
+      <summary>
+        <para>A formal, objective, and well-structured style.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.WritingStyle.Business">
+      <summary>
+        <para>A style for corporate communications, including emails, reports, and proposals.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.WritingStyle.Conversational">
+      <summary>
+        <para>A casual style that is used in blogs or other informal writing.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.WritingStyle.Creative">
+      <summary>
+        <para>A free-form style that emphasizes originality and artistic expression.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.WritingStyle.Descriptive">
+      <summary>
+        <para>A style that uses detailed descriptions of people, places, objects, or events to create vivid imagery.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.WritingStyle.Expository">
+      <summary>
+        <para>A style that explains or informs the reader about a topic.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.WritingStyle.Formal">
+      <summary>
+        <para>A style that follows conventional rules of grammar and syntax, with a serious and respectful tone.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.WritingStyle.Informal">
+      <summary>
+        <para>A casual and conversational style for everyday communication.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.WritingStyle.Journalistic">
+      <summary>
+        <para>A concise and fact-based style.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.WritingStyle.Narrative">
+      <summary>
+        <para>A style with a clear structure (beginning, middle, end).</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.WritingStyle.Persuasive">
+      <summary>
+        <para>A style that aims to convince or influence the reader by presenting arguments. This style is used in marketing and speeches.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.Extensions.WritingStyle.Technical">
+      <summary>
+        <para>A style that conveys complex and specialized information.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.IAIExtension">
+      <summary>
+        <para>Implements an AI-powered extension.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.IAIExtensionsContainer">
+      <summary>
+        <para>Implements a container that manages DevExpress AI-powered extensions.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.IAIExtensionsContainer.Register``1(System.Type,System.Func{System.IServiceProvider,``0},System.String)">
+      <summary>
+        <para>Registers an AI extension of type TExtension with the specified key and optional name.</para>
+      </summary>
+      <param name="key">The type of the registered extension.</param>
+      <param name="factory">A factory method that creates the extension.</param>
+      <param name="name">A unique name of the extension.</param>
+      <typeparam name="TExtension">The type of the registered extension.</typeparam>
+      <returns>The registered extension.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.IAIExtensionsContainer.Register``1(System.Type,System.String)">
+      <summary>
+        <para>Registers an AI extension of type TExtension with the specified key and optional name.</para>
+      </summary>
+      <param name="key">The type of the registered extension.</param>
+      <param name="name">A unique name of the extension.</param>
+      <typeparam name="TExtension">The type of the registered extension.</typeparam>
+      <returns>The registered extension.</returns>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Localization.AIIntegrationLocalizer.#ctor">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Localization.AIIntegrationLocalizer"/> class.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Localization.AIIntegrationResLocalizer.#ctor">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Localization.AIIntegrationResLocalizer"/> class.</para>
+      </summary>
+    </member>
+    <member name="M:DevExpress.AIIntegration.Services.Chat.ChatMessageRequest.#ctor">
+      <summary>
+        <para>Initializes a new instance of the <see cref="T:DevExpress.AIIntegration.Services.Chat.ChatMessageRequest"/> class.</para>
+      </summary>
+    </member>
+    <member name="T:DevExpress.AIIntegration.SummarizationMode">
+      <summary>
+        <para>Enumerates summarization modes.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.SummarizationMode.Abstractive">
+      <summary>
+        <para>Generates a summary by understanding the context of the original text and rephrasing it in a new, concise form. The AI essentially “writes” a new summary based on its understanding, which may include new sentences that were not present in the original text.</para>
+      </summary>
+    </member>
+    <member name="F:DevExpress.AIIntegration.SummarizationMode.Extractive">
+      <summary>
+        <para>Selects and extracts key sentences or phrases from the original text. The AI identifies the most important parts of the content and combines them into a summary without altering the original wording.</para>
+      </summary>
+    </member>
+  </members>
+</doc>
