@@ -20,6 +20,8 @@
 x64/
 x86/
 bld/
+[Bb]in/
+*.bak
 [Oo]bj/
 [Ll]og/
 
